@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example Company — Accessible, Semantic, SEO‑Ready HTML5 Template</title>
+  <meta name="description" content="An accessible, semantic, and SEO‑friendly single‑file HTML5 starter with logical headings, ARIA where helpful, and structured data.">
+  <link rel="canonical" href="https://www.example.com/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Example Company — Accessible, Semantic, SEO‑Ready HTML5 Template">
+  <meta property="og:description" content="An accessible, semantic, and SEO‑friendly HTML5 starter with logical headings and structured data.">
+  <meta property="og:url" content="https://www.example.com/">
+  <meta property="og:image" content="https://www.example.com/og-image.jpg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Example Company — Accessible, Semantic, SEO‑Ready HTML5 Template">
+  <meta name="twitter:description" content="An accessible, semantic, and SEO‑friendly HTML5 starter with logical headings and structured data.">
+  <meta name="twitter:image" content="https://www.example.com/og-image.jpg">
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.ico">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Example Company",
+    "url": "https://www.example.com/",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://www.example.com/search?q={query}",
+      "query-input": "required name=query"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --maxw: 68rem;
+      --pad: clamp(1rem, 2vw + 0.5rem, 2rem);
+      --radius: 1rem;
+    }
+    /* Basic, readable defaults */
+    html { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; line-height: 1.6; margin: 0; }
+    img { max-width: 100%; height: auto; }
+    a { text-decoration: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+    header, main, footer { padding-inline: var(--pad); }
+    header { padding-block: 1rem; border-bottom: 1px solid rgba(0,0,0,.1); }
+    .container { max-width: var(--maxw); margin-inline: auto; }
+
+    /* Skip link */
+    .skip-link { position: absolute; inset-inline-start: 0; inset-block-start: -100px; background: CanvasText; color: Canvas; padding: .5rem 1rem; border-radius: .5rem; z-index: 1000; }
+    .skip-link:focus { inset-block-start: .5rem; }
+
+    /* Nav */
+    nav[aria-label="Primary"] ul { display: flex; gap: 1rem; list-style: none; padding: 0; margin: .5rem 0 0; flex-wrap: wrap; }
+    nav a { color: inherit; padding: .25rem .5rem; border-radius: .5rem; }
+    nav a[aria-current="page"] { font-weight: 700; }
+
+    /* Layout */
+    .grid { display: grid; gap: clamp(1rem, 2vw, 1.5rem); grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .grid { grid-template-columns: 2fr 1fr; } }
+
+    /* Cards */
+    .card { border: 1px solid rgba(0,0,0,.1); border-radius: var(--radius); padding: var(--pad); background: Canvas; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .5rem; border: 1px solid rgba(0,0,0,.1); text-align: left; }
+    caption { text-align: left; font-weight: 700; margin-bottom: .5rem; }
+
+    /* Footer */
+    footer { margin-top: 3rem; padding-block: 2rem; border-top: 1px solid rgba(0,0,0,.1); }
+
+    /* Motion reduction */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+
+  <noscript>
+    <meta http-equiv="refresh" content="0;url=/no-js">
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="container">
+    <p class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+    <div class="brand" role="img" aria-label="Example Company logo">
+      <!-- Inline accessible text logo (replace with an <img alt="..."> if you have a graphic) -->
+      <strong>Example Company</strong>
+    </div>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#" aria-current="page">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <nav class="container" aria-label="Breadcrumb">
+    <ol style="list-style: none; padding-left: 0; display: flex; gap: .5rem; flex-wrap: wrap;" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="/"><span itemprop="name">Home</span></a>
+        <meta itemprop="position" content="1" />
+      </li>
+      <li aria-hidden="true">›</li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+        <span itemprop="name">Welcome</span>
+        <meta itemprop="position" content="2" />
+      </li>
+    </ol>
+  </nav>
+
+  <main id="main" class="container grid" tabindex="-1">
+    <!-- Page title (H1) -->
+    <section>
+      <h1>Welcome to Example Company</h1>
+      <p>We help small businesses grow with human‑centered design, ethical technology, and measurable results. This page demonstrates <strong>semantic HTML5</strong>, logical <strong>headings</strong>, <strong>accessibility</strong> best practices, and <strong>SEO</strong> enhancements.</p>
+
+      <section id="services" aria-labelledby="services-heading" class="card">
+        <h2 id="services-heading">Our Services</h2>
+        <article aria-labelledby="ux-heading">
+          <h3 id="ux-heading">UX Research &amp; Design</h3>
+          <p>We conduct accessible, inclusive research to inform designs that work for everyone.</p>
+          <figure>
+            <img src="https://via.placeholder.com/800x450" alt="Designer sketching a user journey on a whiteboard">
+            <figcaption>Inclusive research informs better design decisions.</figcaption>
+          </figure>
+        </article>
+
+        <article aria-labelledby="webdev-heading">
+          <h3 id="webdev-heading">Web Development</h3>
+          <p>Standards‑compliant, performant sites with progressive enhancement as a core principle.</p>
+          <table>
+            <caption>Feature overview</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Benefit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Semantic HTML</th>
+                <td>Improves accessibility, SEO, and maintainability.</td>
+              </tr>
+              <tr>
+                <th scope="row">ARIA (when needed)</th>
+                <td>Clarifies intent for assistive technologies without duplicating native semantics.</td>
+              </tr>
+              <tr>
+                <th scope="row">Structured Data</th>
+                <td>Helps search engines understand page meaning.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article aria-labelledby="analytics-heading">
+          <h3 id="analytics-heading">Analytics &amp; Optimization</h3>
+          <p>Privacy‑respecting metrics and experiments to grow responsibly.</p>
+        </article>
+      </section>
+
+      <section id="about" aria-labelledby="about-heading" class="card">
+        <h2 id="about-heading">About Us</h2>
+        <p>Founded in 2020, our team blends design, engineering, and strategy. We value performance, accessibility, and clear content.</p>
+      </section>
+    </section>
+
+    <aside class="card" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact Us</h2>
+      <p>Have a project? Send us a message. Fields marked with <span aria-hidden="true">*</span><span class="visually-hidden"> required</span>.</p>
+      <form action="#" method="post" aria-describedby="contact-help">
+        <p id="contact-help">We respond within 2 business days.</p>
+        <fieldset>
+          <legend>Your Details</legend>
+          <div>
+            <label for="name">Full name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="tel">Phone</label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel">
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Message</legend>
+          <div>
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <option value="general">General inquiry</option>
+              <option value="project">New project</option>
+              <option value="support">Support</option>
+            </select>
+          </div>
+          <div>
+            <label for="message">How can we help? <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+        </fieldset>
+        <button type="submit">Send message</button>
+        <p role="status" aria-live="polite" style="min-height:1em"></p>
+      </form>
+    </aside>
+  </main>
+
+  <footer class="container" aria-labelledby="footer-heading">
+    <h2 id="footer-heading">Site Footer</h2>
+    <address>
+      Example Company · 123 Market Street · Nairobi · <a href="mailto:hello@example.com">hello@example.com</a>
+    </address>
+    <nav aria-label="Secondary">
+      <ul style="list-style:none; padding-left:0; display:flex; gap:1rem; flex-wrap:wrap;">
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#terms">Terms</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
+      </ul>
+    </nav>
+    <p><small>&copy; <span id="year"></span> Example Company. All rights reserved.</small></p>
+  </footer>
+
+  <script>
+    // Simple enhancement: current year and keyboard focus to main when using skip link
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
